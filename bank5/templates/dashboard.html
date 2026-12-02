@@ -8,14 +8,16 @@
   <script defer src="{{ url_for('static', filename='bank.js') }}"></script>
 </head>
 <body>
-  <header><div class="wrap"><span>Банковская панель</span> <a href="/docs">Документация API</a></div></header>
   <main class="wrap">
-    <h1>История операций</h1>
-    <section class="panel" aria-label="Фильтры">
+    <header>
+      <h1>История операций</h1>
+      <a href="/docs">Документация API</a>
+    </header>
+    <section aria-label="Фильтры">
       <form id="filters" class="filters">
         <label>Счёт<select name="account" data-accounts required></select></label>
         <label>С даты (UTC)<input name="start" type="date"></label>
-        <label>До даты (UTC, не включая)<input name="end" type="date"></label>
+        <label>До даты (UTC, без неё)<input name="end" type="date"></label>
         <label>Порядок<select name="sort">
           <option value="desc">Сначала новые</option><option value="asc">Сначала старые</option>
         </select></label>
@@ -29,8 +31,7 @@
       <div><span>Списано</span><strong id="outgoing">—</strong></div>
       <div><span>Активный день (UTC)</span><strong id="busiest">—</strong></div>
     </section>
-    <section class="panel history">
-      <h2>Операции</h2>
+    <section aria-label="Журнал операций">
       <div class="table-wrap">
         <table><thead><tr><th>Дата и время (UTC)</th><th>Операция</th><th>Откуда</th><th>Куда</th><th>Сумма, ₽</th></tr></thead>
           <tbody id="history"></tbody></table>
@@ -44,32 +45,38 @@
       </details>
     </section>
     <section class="forms" aria-label="Работа с данными">
-      <form id="customer" class="panel">
-        <h2>Создать клиента</h2>
-        <label>Имя<input name="name" required minlength="2" maxlength="80"></label>
-        <label>Почта<input name="email" type="email" maxlength="254"></label>
-        <button>Создать клиента</button>
-        <p class="status" role="status"></p>
-      </form>
-      <form id="account" class="panel">
-        <h2>Открыть счёт</h2>
-        <label>Клиент<select name="customer_id" id="customers" required></select></label>
-        <label>Начальный баланс<input name="opening_balance" inputmode="decimal" value="0" required></label>
-        <button>Открыть счёт</button>
-        <p class="status" role="status"></p>
-      </form>
-      <form id="operation" class="panel">
-        <h2>Новая операция</h2>
-        <label>Тип<select name="kind">
-          <option value="transfer">Перевод</option><option value="deposit">Пополнение</option>
-          <option value="withdraw">Снятие</option>
-        </select></label>
-        <label id="source-label">Со счёта<select name="source_id" data-accounts required></select></label>
-        <label id="target-label">На счёт<select name="target_id" data-accounts required></select></label>
-        <label>Сумма<input name="amount" required inputmode="decimal" placeholder="25.00"></label>
-        <button>Провести операцию</button>
-        <p class="status" role="status"></p>
-      </form>
+      <details>
+        <summary>Создать клиента</summary>
+        <form id="customer">
+          <label>Имя<input name="name" required minlength="2" maxlength="80"></label>
+          <label>Почта<input name="email" type="email" maxlength="254"></label>
+          <button>Создать клиента</button>
+          <p class="status" role="status"></p>
+        </form>
+      </details>
+      <details>
+        <summary>Открыть счёт</summary>
+        <form id="account">
+          <label>Клиент<select name="customer_id" id="customers" required></select></label>
+          <label>Начальный баланс<input name="opening_balance" inputmode="decimal" value="0" required></label>
+          <button>Открыть счёт</button>
+          <p class="status" role="status"></p>
+        </form>
+      </details>
+      <details>
+        <summary>Новая операция</summary>
+        <form id="operation">
+          <label>Тип<select name="kind">
+            <option value="transfer">Перевод</option><option value="deposit">Пополнение</option>
+            <option value="withdraw">Снятие</option>
+          </select></label>
+          <label id="source-label">Со счёта<select name="source_id" data-accounts required></select></label>
+          <label id="target-label">На счёт<select name="target_id" data-accounts required></select></label>
+          <label>Сумма<input name="amount" required inputmode="decimal" placeholder="25.00"></label>
+          <button>Провести операцию</button>
+          <p class="status" role="status"></p>
+        </form>
+      </details>
     </section>
   </main>
 </body>
