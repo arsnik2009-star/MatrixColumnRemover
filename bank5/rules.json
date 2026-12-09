@@ -1,0 +1,10 @@
+[
+  {"id":"R1","priority":0,"when":[[["income","<",30000]]],"set":["income_band","low"],"explanation":"Доход ниже 30 000 ₽; категория — низкий."},
+  {"id":"R2","priority":0,"when":[[["income",">=",30000],["income","<",60000]]],"set":["income_band","medium"],"explanation":"Доход от 30 000 до 59 999 ₽; категория — средний."},
+  {"id":"R3","priority":0,"when":[[["income",">=",60000]]],"set":["income_band","high"],"explanation":"Доход от 60 000 ₽; категория — высокий."},
+  {"id":"R4","priority":0,"when":[[["months","<",12]]],"set":["tenure_band","short"],"explanation":"Стаж меньше 12 месяцев; категория — короткий."},
+  {"id":"R5","priority":0,"when":[[["months",">=",12]]],"set":["tenure_band","sufficient"],"explanation":"Стаж от 12 месяцев; категория — достаточный."},
+  {"id":"R6","priority":0,"when":[[["income_band","==","low"]]],"set":["decision","reject"],"explanation":"В учебных правилах низкий доход ведёт к отказу."},
+  {"id":"R7","priority":0,"when":[[["income_band","==","high"],["tenure_band","==","sufficient"]]],"set":["decision","approve"],"explanation":"Высокий доход и достаточный стаж дают одобрение."},
+  {"id":"R8","priority":0,"when":[[["income_band","==","medium"]],[["income_band","==","high"],["tenure_band","==","short"]]],"set":["decision","review"],"explanation":"Средний доход либо высокий доход при коротком стаже требуют дополнительной проверки."}
+]

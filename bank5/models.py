@@ -50,3 +50,17 @@ class Operation(Base):
     target_id: Mapped[int | None] = mapped_column(ForeignKey("accounts.id"))
     amount_cents: Mapped[int] = mapped_column(BigInteger)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class CreditApplication(Base):
+    __tablename__ = "credit_applications"
+    __table_args__ = (
+        CheckConstraint("monthly_income >= 0", name="ck_credit_income_nonnegative"),
+        CheckConstraint("employment_months >= 0", name="ck_credit_months_nonnegative"),
+        Index("ix_credit_applications_customer", "customer_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Identity(), primary_key=True)
+    customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id", ondelete="CASCADE"))
+    monthly_income: Mapped[int] = mapped_column(BigInteger)
+    employment_months: Mapped[int]

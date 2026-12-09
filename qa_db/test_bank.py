@@ -39,7 +39,8 @@ def client(database_url):
     app = create_app(database_url)
     app.testing = True
     with app.extensions["bank_sessions"].begin() as db:
-        db.execute(text("TRUNCATE operations, accounts, customers RESTART IDENTITY"))
+        db.execute(text("TRUNCATE credit_applications, operations, accounts, customers "
+                        "RESTART IDENTITY"))
     with app.test_client() as client:
         yield client
     app.extensions["bank_sessions"].kw["bind"].dispose()
@@ -146,3 +147,19 @@ def test_invalid_customer_validation(client):
     for payload in (None, [], {"name": " А "}, {"email": "bad"}):
         assert client.post("/api/customers", json=payload).status_code == 400
     assert client.get("/api/customers").json == []
+
+
+def test_credit_application_from_postgresql(client):
+    from bank5.credit_data import create_application, read_application
+    from bank5.expert_system import RULES_PATH, assess, load_rules
+
+    customer = add_customer(client)
+    url = str(client.application.extensions["bank_sessions"].kw["bind"].url.render_as_string(
+        hide_password=False))
+    application = create_application(customer, 65000, 8, url)
+    assert read_application(application, url) == (65000, 8)
+    decision, trace = assess(*read_application(application, url), load_rules(RULES_PATH))
+    assert decision == "review"
+    assert [rule["id"] for rule in trace] == ["R3", "R4", "R8"]
+    with pytest.raises(ValueError, match="Заявка не найдена"):
+        read_application(application + 1, url)
